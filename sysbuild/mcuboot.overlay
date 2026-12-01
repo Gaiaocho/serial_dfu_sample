@@ -1,0 +1,13 @@
+/ {
+	aliases {
+		mcuboot-button0 = &user_button_2;
+		mcuboot-led0 = &green_led;
+	};
+};
+
+
+/ {
+	chosen {
+		zephyr,code-partition = &boot_partition;
+	};
+};
