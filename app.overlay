@@ -1,0 +1,21 @@
+/* Ensure the application uses a different 
+serial port for loggingh since MCuboot uses 
+the default in this case flexcomm4_lpuart4
+This will prevent contention and potential DFU 
+failure in the field
+*/
+/ {
+	chosen {
+		zephyr,console =  &flexcomm0_lpuart0;
+		zephyr,shell-uart = &flexcomm0_lpuart0;
+	};
+};
+
+
+&flexcomm0 {
+	status = "okay"; 
+};
+
+&flexcomm0_lpuart0 {
+	status = "okay";
+};
